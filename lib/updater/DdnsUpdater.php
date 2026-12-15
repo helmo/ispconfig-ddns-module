@@ -138,7 +138,7 @@ class DdnsUpdater
             return null;
         }
 
-        if (!is_string($token) || preg_match('/^[0-9a-f]{48}$/D', $token) !== 1) {
+        if (!is_string($token) || preg_match('/^[0-9a-z-]{40,48}$/Di', $token) !== 1) {
             return null;
         }
 
