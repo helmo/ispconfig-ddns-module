@@ -32,6 +32,20 @@
                     </tmpl_if>
                 </div>
             </div>
+            <tmpl_if name='id' op='>' value='0'>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">{tmpl_var name='created_at_txt'}</label>
+                    <div class="col-sm-9">
+                        <p class="form-control-static">{tmpl_var name='created_at'}</p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">{tmpl_var name='last_used_at_txt'}</label>
+                    <div class="col-sm-9">
+                        <p class="form-control-static">{tmpl_var name='last_used_at'}</p>
+                    </div>
+                </div>
+            </tmpl_if>
             <div class="form-group">
                 <label for="allowed_zones" class="col-sm-3 control-label">{tmpl_var name='allowed_zones_txt'}</label>
                 <div class="col-sm-9">

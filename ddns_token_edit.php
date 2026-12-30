@@ -59,6 +59,17 @@ class page_action extends tform_actions {
             $app->tpl->setVar('token', '');
         }
 
+        if ($this->id > 0 && is_array($this->dataRecord)) {
+            $created_at = (string)($this->dataRecord['created_at'] ?? '');
+            $app->tpl->setVar('created_at', $created_at !== ''
+                ? $created_at
+                : $app->tform->lng('unknown_txt'), true);
+            $last_used_at = (string)($this->dataRecord['last_used_at'] ?? '');
+            $app->tpl->setVar('last_used_at', $last_used_at !== ''
+                ? $last_used_at
+                : $app->tform->lng('never_used_txt'), true);
+        }
+
         // If user is admin, we will allow him to select to whom this record belongs
         if($_SESSION["s"]["user"]["typ"] == 'admin') {
             // Getting all users

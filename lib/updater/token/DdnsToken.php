@@ -96,6 +96,7 @@ class DdnsToken
             // Authentication successful, so attempts can be deleted
             $sql = "DELETE FROM `attempts_login` WHERE `ip`=?";
             $this->_ispconfig->db->query($sql, $request_ip);
+            $this->_ispconfig->db->query("UPDATE ddns_token SET last_used_at = NOW() WHERE id = ?", intval($token['id']));
 
             $group_id = intval($token['sys_groupid']);
             $user_id = intval($token['sys_userid']);

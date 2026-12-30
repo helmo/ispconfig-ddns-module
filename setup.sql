@@ -12,6 +12,8 @@ CREATE TABLE `ddns_token` (
     `allowed_record_types` varchar(255) NOT NULL DEFAULT '',
     `limit_records` varchar(255) DEFAULT NULL,
     `active` enum('N','Y') NOT NULL DEFAULT 'N',
+    `created_at` datetime NULL DEFAULT CURRENT_TIMESTAMP,
+    `last_used_at` datetime DEFAULT NULL,
     PRIMARY KEY (`id`),
     UNIQUE KEY `token` (`token`),
     KEY `active` (`active`)
